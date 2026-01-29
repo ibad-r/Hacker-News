@@ -1,27 +1,24 @@
 import 'package:flutter/material.dart';
+import '../bloc/stories_provider.dart';
 
-class LoadingContainer extends StatelessWidget{
+class LoadingContainer extends StatelessWidget {
   const LoadingContainer({super.key});
 
   @override
-  Widget build(BuildContext context){
-    return Column(
-      children: [
-        ListTile(
-          title: buildContainer(),
-          subtitle: buildContainer(),
-        ),
-        Divider(height: 8.0),
-      ],
-    );
-  }
+  Widget build(BuildContext context) {
+    final bloc = StoriesProvider.of(context);
 
-  Widget buildContainer(){
-    return Container(
-      color: Colors.grey[200],
-      height: 24.0,
-      width: 150.0,
-      margin: const EdgeInsets.only(top: 5.0, bottom: 5.0),
+    return StreamBuilder<bool>(
+      stream: bloc.isLoading,
+      builder: (context, snapshot) {
+        if (snapshot.hasData && snapshot.data!) {
+          return Container(
+            height: 3,
+            child: const LinearProgressIndicator(),
+          );
+        }
+        return Container();
+      },
     );
   }
 }

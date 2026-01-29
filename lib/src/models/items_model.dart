@@ -58,14 +58,16 @@ class ItemModel {
   ItemModel.fromDb(Map<String, dynamic> map)
       : id = map['id'],
         deleted = map['deleted'] == 1,
-        type = map['type'],
-        by = map['by'],
-        time = map['time'],
+        type = map['type'] ?? '',
+        by = map['by'] ?? '',
+        time = map['time'] ?? 0,
         text = map['text'],
         dead = map['dead'] == 1,
         parent = map['parent'],
         poll = null, // Not stored in DB
-        kids = jsonDecode(map['kids']),
+        kids = map['kids'] != null && map['kids'].toString().isNotEmpty
+            ? jsonDecode(map['kids'])
+            : [],
         url = map['url'],
         score = map['score'],
         title = map['title'],
@@ -87,7 +89,7 @@ class ItemModel {
       "descendants": descendants,
       "dead": dead == true ? 1 : 0,
       "deleted": deleted == true ? 1 : 0,
-      "kids": jsonEncode(kids),
+      "kids": jsonEncode(kids ?? []),
     };
   }
 }
