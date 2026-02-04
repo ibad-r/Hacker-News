@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../bloc/stories_provider.dart';
 import '../models/items_model.dart';
+import 'package:go_router/go_router.dart';
+
 
 class NewsListTile extends StatefulWidget {
   final int itemId;
@@ -78,10 +80,7 @@ class _NewsListTileState extends State<NewsListTile> {
                 ? const Icon(Icons.link, color: Colors.blue)
                 : null,
             onTap: () {
-              // TODO: Navigate to story detail or open URL
-              if (item.url != null) {
-                print('Open URL: ${item.url}');
-              }
+              context.push('/item/${widget.itemId}');  // ✅ PUSH instead of GO
             },
           ),
         );

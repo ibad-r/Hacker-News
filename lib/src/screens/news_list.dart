@@ -29,7 +29,7 @@ class _NewsListState extends State<NewsList> {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-            'Hacker News',
+            'Top News',
             style: TextStyle(color: Colors.white, fontFamily: 'Arial', fontWeight: FontWeight.bold),
 
         ),
